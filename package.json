@@ -1,0 +1,51 @@
+{
+  "name": "@ziuus/opencode-autonomous-tasks",
+  "version": "0.1.0",
+  "description": "OpenCode plugin for autonomous startup tasks with configurable prompts and cooldown control.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "license": "MIT",
+  "author": "ziuus",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ziuus/opencode-autonomous-tasks.git"
+  },
+  "keywords": [
+    "opencode",
+    "plugin",
+    "autonomous",
+    "startup",
+    "tasks",
+    "agent"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE"
+  ],
+  "oc-plugin": [
+    "server"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@opencode-ai/plugin": "^1.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.0.0"
+  }
+}
