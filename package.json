@@ -39,13 +39,20 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run build"
-  },
-  "dependencies": {
-    "@opencode-ai/plugin": "^1.2.0"
+    "test": "node --experimental-strip-types --experimental-test-module-mocks --test tests/cooldown.test.mjs",
+    "prepack": "npm run build"
   },
   "devDependencies": {
+    "@opencode-ai/plugin": "^1.2.0",
     "@types/node": "^22.0.0",
     "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "@opencode-ai/plugin": "^1.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@opencode-ai/plugin": {
+      "optional": true
+    }
   }
 }
