@@ -1,0 +1,45 @@
+name: Package verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - name: Pack and install with no runtime dependency download
+        shell: bash
+        run: |
+          set -euo pipefail
+          PACK_DIR="$(mktemp -d)"
+          CONSUMER="$(mktemp -d)"
+          npm pack --pack-destination "$PACK_DIR"
+          TARBALL="$(find "$PACK_DIR" -maxdepth 1 -name '*.tgz' -type f)"
+          test -n "$TARBALL"
+          printf '{"private":true,"type":"module"}' > "$CONSUMER/package.json"
+          npm --prefix "$CONSUMER" install --offline --ignore-scripts --no-audit --no-fund "$TARBALL"
+          test ! -e "$CONSUMER/node_modules/@opencode-ai/plugin"
+          test -f "$CONSUMER/node_modules/@ziuus/opencode-autonomous-tasks/dist/index.d.ts"
+          cp tests/package-smoke.mjs "$CONSUMER/package-smoke.mjs"
+          echo "CONSUMER=$CONSUMER" >> "$GITHUB_ENV"
+          node "$CONSUMER/package-smoke.mjs"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify the published runtime shape on Node 20
+        run: node "$CONSUMER/package-smoke.mjs"

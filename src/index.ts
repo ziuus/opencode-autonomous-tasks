@@ -19,7 +19,7 @@ const AutonomousTasksPlugin: Plugin = async ({ client }, rawOptions) => {
   const options = normalizeOptions(rawOptions)
 
   return {
-    event: ({ event }) => {
+    event: async ({ event }) => {
       if (!options.enabled) return
       if (event.type !== "session.created") return
 
